@@ -45,7 +45,7 @@ install_composer() {
 	fi
 	local tmp
 	tmp="$(mktemp -d)"
-	curl -fsSL -o "$tmp/composer.phar" https://getcomposer.org/download/latest-stable/composer.phar
+	curl -fsSL --compressed -o "$tmp/composer.phar" https://getcomposer.org/download/latest-stable/composer.phar
 	echo "$(curl -fsSL https://getcomposer.org/download/latest-stable/composer.phar.sha256)  $tmp/composer.phar" | sha256sum -c -
 	sudo install -m 0755 "$tmp/composer.phar" /usr/local/bin/composer
 	rm -rf "$tmp"
