@@ -82,7 +82,6 @@ class Element extends \Dom\Node implements \Dom\ParentNode, \Dom\ChildNode
     public function setIdAttribute(string $qualifiedName, bool $isId): void
     {
     }
-    /** @implementation-alias DOMElement::setIdAttributeNS */
     public function setIdAttributeNS(?string $namespace, string $qualifiedName, bool $isId): void
     {
     }
