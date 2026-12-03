@@ -37,7 +37,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: phpstan/phpstan-src
-          ref: 2.3.x
+          ref: 2.4.x
           path: phpstan-src
           token: ${{ secrets.PHPSTAN_BOT_PULL_REQUESTS_TOKEN }}
           persist-credentials: false
