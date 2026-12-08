@@ -272,14 +272,15 @@ $command = new class(
 		}
 		$nodeTraverser->traverse($ast);
 
+		$preprocessorContext = $this->findPreprocessorContext($stubContents);
 		$excludedLines = $this->findLinesExcludedFromStandardBuild($stubContents);
-		$stmts = $this->selectStandardBuildDeclarations($visitor->getStmts(), $excludedLines, $stubPath);
+		$stmts = $this->selectStandardBuildDeclarations($this->withPreprocessorContext($visitor->getStmts(), $preprocessorContext), $excludedLines, $stubPath);
 		foreach ($stmts as $stmt) {
 			if (!$stmt instanceof Node\Stmt\ClassLike) {
 				continue;
 			}
 
-			$stmt->stmts = $this->selectStandardBuildDeclarations($stmt->stmts, $excludedLines, $stubPath);
+			$stmt->stmts = $this->selectStandardBuildDeclarations($this->withPreprocessorContext($stmt->stmts, $preprocessorContext), $excludedLines, $stubPath);
 		}
 
 		$classes = [];
@@ -424,6 +425,74 @@ $command = new class(
 		}
 
 		return array_values($stmts);
+	}
+
+	/**
+	 * The parser attaches a preprocessor line as a comment to the next declaration only, so of
+	 * the declarations an #if block encloses, only the first one would say it is conditional.
+	 * This gives each declaration the directives of every block it is in instead, and drops the
+	 * ones that do not enclose it, like the #endif of a block that precedes it.
+	 *
+	 * @template T of Node\Stmt
+	 * @param T[] $stmts
+	 * @param array<int, list<string>> $preprocessorContext
+	 * @return T[]
+	 */
+	private function withPreprocessorContext(array $stmts, array $preprocessorContext): array
+	{
+		foreach ($stmts as $stmt) {
+			$comments = array_map(
+				static fn (string $directive): Comment => new Comment($directive),
+				$preprocessorContext[$stmt->getStartLine()] ?? [],
+			);
+			foreach ($stmt->getComments() as $comment) {
+				if (str_starts_with($comment->getText(), '#')) {
+					continue;
+				}
+
+				$comments[] = $comment;
+			}
+
+			$stmt->setAttribute('comments', $comments);
+		}
+
+		return $stmts;
+	}
+
+	/**
+	 * The preprocessor directives each line is nested in, outermost first: the #if, #ifdef or
+	 * #ifndef that opens each enclosing block, followed by the #elif or #else of the branch
+	 * the line is in.
+	 *
+	 * @return array<int, list<string>>
+	 */
+	private function findPreprocessorContext(string $stubContents): array
+	{
+		/** @var list<list<string>> $stack */
+		$stack = [];
+		$context = [];
+		foreach (explode("\n", $stubContents) as $i => $line) {
+			$line = trim($line);
+			if (preg_match('~^#\s*(if|ifdef|ifndef)\b~', $line) === 1) {
+				$stack[] = [$line];
+			} elseif (preg_match('~^#\s*(elif|else)\b~', $line) === 1) {
+				$frame = array_pop($stack);
+				if ($frame === null) {
+					throw new \LogicException('Unmatched ' . $line);
+				}
+				$stack[] = [$frame[0], $line];
+			} elseif (preg_match('~^#\s*endif\b~', $line) === 1) {
+				array_pop($stack);
+			}
+
+			if ($stack === []) {
+				continue;
+			}
+
+			$context[$i + 1] = array_merge(...$stack);
+		}
+
+		return $context;
 	}
 
 	/**
