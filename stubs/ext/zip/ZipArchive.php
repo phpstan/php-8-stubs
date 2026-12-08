@@ -141,6 +141,7 @@ class ZipArchive
     public function setMtimeIndex(int $index, int $timestamp, int $flags = 0)
     {
     }
+    #ifdef HAVE_SET_MTIME
     /**
      * @tentative-return-type
      * @return bool
@@ -148,7 +149,6 @@ class ZipArchive
     public function setMtimeName(string $name, int $timestamp, int $flags = 0)
     {
     }
-    #endif
     /**
      * @tentative-return-type
      * @return (string | false)
@@ -266,6 +266,7 @@ class ZipArchive
     public function setExternalAttributesName(string $name, int $opsys, int $attr, int $flags = 0)
     {
     }
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @tentative-return-type
      * @return bool
@@ -273,6 +274,7 @@ class ZipArchive
     public function setExternalAttributesIndex(int $index, int $opsys, int $attr, int $flags = 0)
     {
     }
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @param int $opsys
      * @param int $attr
@@ -282,6 +284,7 @@ class ZipArchive
     public function getExternalAttributesName(string $name, &$opsys, &$attr, int $flags = 0)
     {
     }
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @param int $opsys
      * @param int $attr
@@ -291,7 +294,6 @@ class ZipArchive
     public function getExternalAttributesIndex(int $index, &$opsys, &$attr, int $flags = 0)
     {
     }
-    #endif
     /**
      * @tentative-return-type
      * @return bool
@@ -314,6 +316,7 @@ class ZipArchive
     public function setEncryptionName(string $name, int $method, ?string $password = null)
     {
     }
+    #ifdef HAVE_ENCRYPTION
     /**
      * @tentative-return-type
      * @return bool
@@ -321,7 +324,6 @@ class ZipArchive
     public function setEncryptionIndex(int $index, int $method, ?string $password = null)
     {
     }
-    #endif
     #ifdef HAVE_PROGRESS_CALLBACK
     /**
      * @tentative-return-type
@@ -330,7 +332,6 @@ class ZipArchive
     public function registerProgressCallback(float $rate, callable $callback)
     {
     }
-    #endif
     #ifdef HAVE_CANCEL_CALLBACK
     /**
      * @tentative-return-type
@@ -339,12 +340,12 @@ class ZipArchive
     public function registerCancelCallback(callable $callback)
     {
     }
-    #endif
     #ifdef HAVE_METHOD_SUPPORTED
     /** @return bool */
     public static function isCompressionMethodSupported(int $method, bool $enc = true): bool
     {
     }
+    #ifdef HAVE_METHOD_SUPPORTED
     /** @return bool */
     public static function isEncryptionMethodSupported(int $method, bool $enc = true): bool
     {
@@ -425,7 +426,6 @@ class ZipArchive
      */
     #[\Since('8.3')]
     public const int RDONLY = UNKNOWN;
-    #endif
     /**
      * @var int
      * @cvalue ZIP_FL_NOCASE
@@ -433,7 +433,6 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const FL_NOCASE = UNKNOWN;
-    #endif
     /**
      * @cvalue ZIP_FL_NOCASE
      */
@@ -482,8 +481,8 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const FL_RECOMPRESS = UNKNOWN;
-    /* deprecated in libzip 1.10.0 */
     #ifdef ZIP_FL_RECOMPRESS
+    /* deprecated in libzip 1.10.0 */
     /**
      * @cvalue ZIP_FL_RECOMPRESS
      * @deprecated
@@ -491,8 +490,8 @@ class ZipArchive
     #[\Since('8.3')]
     #[\Until('8.4')]
     public const int FL_RECOMPRESS = UNKNOWN;
-    /* deprecated in libzip 1.10.0 */
     #ifdef ZIP_FL_RECOMPRESS
+    /* deprecated in libzip 1.10.0 */
     /**
      * @cvalue ZIP_FL_RECOMPRESS
      */
@@ -506,7 +505,6 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const FL_ENCRYPTED = UNKNOWN;
-    #endif
     /**
      * @cvalue ZIP_FL_ENCRYPTED
      */
@@ -780,7 +778,6 @@ class ZipArchive
      */
     #[\Since('8.3')]
     public const int CM_LZMA2 = UNKNOWN;
-    #endif
     #ifdef ZIP_CM_ZSTD
     /**
      * @var int
@@ -789,14 +786,12 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const CM_ZSTD = UNKNOWN;
-    #endif
     #ifdef ZIP_CM_ZSTD
     /**
      * @cvalue ZIP_CM_ZSTD
      */
     #[\Since('8.3')]
     public const int CM_ZSTD = UNKNOWN;
-    #endif
     #ifdef ZIP_CM_XZ
     /**
      * @var int
@@ -805,14 +800,12 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const CM_XZ = UNKNOWN;
-    #endif
     #ifdef ZIP_CM_XZ
     /**
      * @cvalue ZIP_CM_XZ
      */
     #[\Since('8.3')]
     public const int CM_XZ = UNKNOWN;
-    #endif
     /**
      * @var int
      * @cvalue ZIP_CM_TERSE
@@ -820,7 +813,6 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const CM_TERSE = UNKNOWN;
-    #endif
     /**
      * @cvalue ZIP_CM_TERSE
      */
@@ -1256,8 +1248,8 @@ class ZipArchive
      */
     #[\Since('8.3')]
     public const int ER_WRONGPASSWD = UNKNOWN;
-    /* since 1.0.0 */
     #ifdef ZIP_ER_OPNOTSUPP
+    /* since 1.0.0 */
     /**
      * N Operation not supported
      * @var int
@@ -1266,15 +1258,14 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const ER_OPNOTSUPP = UNKNOWN;
-    /* since 1.0.0 */
     #ifdef ZIP_ER_OPNOTSUPP
+    /* since 1.0.0 */
     /**
      * N Operation not supported
      * @cvalue ZIP_ER_OPNOTSUPP
      */
     #[\Since('8.3')]
     public const int ER_OPNOTSUPP = UNKNOWN;
-    #endif
     #ifdef ZIP_ER_INUSE
     /**
      * N Resource still in use
@@ -1284,7 +1275,6 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const ER_INUSE = UNKNOWN;
-    #endif
     #ifdef ZIP_ER_INUSE
     /**
      * N Resource still in use
@@ -1292,7 +1282,6 @@ class ZipArchive
      */
     #[\Since('8.3')]
     public const int ER_INUSE = UNKNOWN;
-    #endif
     #ifdef ZIP_ER_TELL
     /**
      * S Tell error
@@ -1302,7 +1291,6 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const ER_TELL = UNKNOWN;
-    #endif
     #ifdef ZIP_ER_TELL
     /**
      * S Tell error
@@ -1310,9 +1298,8 @@ class ZipArchive
      */
     #[\Since('8.3')]
     public const int ER_TELL = UNKNOWN;
-    #endif
-    /* since 1.6.0 */
     #ifdef ZIP_ER_COMPRESSED_DATA
+    /* since 1.6.0 */
     /**
      * N Compressed data invalid
      * @var int
@@ -1321,16 +1308,14 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const ER_COMPRESSED_DATA = UNKNOWN;
-    #endif
-    /* since 1.6.0 */
     #ifdef ZIP_ER_COMPRESSED_DATA
+    /* since 1.6.0 */
     /**
      * N Compressed data invalid
      * @cvalue ZIP_ER_COMPRESSED_DATA
      */
     #[\Since('8.3')]
     public const int ER_COMPRESSED_DATA = UNKNOWN;
-    #endif
     #ifdef ZIP_ER_CANCELLED
     /**
      * N Operation cancelled
@@ -1340,7 +1325,6 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const ER_CANCELLED = UNKNOWN;
-    #endif
     #ifdef ZIP_ER_CANCELLED
     /**
      * N Operation cancelled
@@ -1348,7 +1332,6 @@ class ZipArchive
      */
     #[\Since('8.3')]
     public const int ER_CANCELLED = UNKNOWN;
-    #endif
     #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @var int
@@ -1358,7 +1341,6 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const OPSYS_DOS = UNKNOWN;
-    #endif
     #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @cvalue ZIP_OPSYS_DOS
@@ -1366,6 +1348,7 @@ class ZipArchive
      */
     #[\Since('8.3')]
     public const int OPSYS_DOS = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @var int
      * @cvalue ZIP_OPSYS_AMIGA
@@ -1374,12 +1357,14 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const OPSYS_AMIGA = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @cvalue ZIP_OPSYS_AMIGA
      * @link ziparchive.constants.opsys
      */
     #[\Since('8.3')]
     public const int OPSYS_AMIGA = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @var int
      * @cvalue ZIP_OPSYS_OPENVMS
@@ -1388,12 +1373,14 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const OPSYS_OPENVMS = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @cvalue ZIP_OPSYS_OPENVMS
      * @link ziparchive.constants.opsys
      */
     #[\Since('8.3')]
     public const int OPSYS_OPENVMS = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @var int
      * @cvalue ZIP_OPSYS_UNIX
@@ -1402,12 +1389,14 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const OPSYS_UNIX = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @cvalue ZIP_OPSYS_UNIX
      * @link ziparchive.constants.opsys
      */
     #[\Since('8.3')]
     public const int OPSYS_UNIX = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @var int
      * @cvalue ZIP_OPSYS_VM_CMS
@@ -1416,12 +1405,14 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const OPSYS_VM_CMS = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @cvalue ZIP_OPSYS_VM_CMS
      * @link ziparchive.constants.opsys
      */
     #[\Since('8.3')]
     public const int OPSYS_VM_CMS = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @var int
      * @cvalue ZIP_OPSYS_ATARI_ST
@@ -1430,12 +1421,14 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const OPSYS_ATARI_ST = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @cvalue ZIP_OPSYS_ATARI_ST
      * @link ziparchive.constants.opsys
      */
     #[\Since('8.3')]
     public const int OPSYS_ATARI_ST = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @var int
      * @cvalue ZIP_OPSYS_OS_2
@@ -1444,12 +1437,14 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const OPSYS_OS_2 = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @cvalue ZIP_OPSYS_OS_2
      * @link ziparchive.constants.opsys
      */
     #[\Since('8.3')]
     public const int OPSYS_OS_2 = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @var int
      * @cvalue ZIP_OPSYS_MACINTOSH
@@ -1458,12 +1453,14 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const OPSYS_MACINTOSH = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @cvalue ZIP_OPSYS_MACINTOSH
      * @link ziparchive.constants.opsys
      */
     #[\Since('8.3')]
     public const int OPSYS_MACINTOSH = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @var int
      * @cvalue ZIP_OPSYS_Z_SYSTEM
@@ -1472,12 +1469,14 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const OPSYS_Z_SYSTEM = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @cvalue ZIP_OPSYS_Z_SYSTEM
      * @link ziparchive.constants.opsys
      */
     #[\Since('8.3')]
     public const int OPSYS_Z_SYSTEM = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @var int
      * @cvalue ZIP_OPSYS_CPM
@@ -1486,12 +1485,14 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const OPSYS_CPM = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @cvalue ZIP_OPSYS_CPM
      * @link ziparchive.constants.opsys
      */
     #[\Since('8.3')]
     public const int OPSYS_CPM = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @var int
      * @cvalue ZIP_OPSYS_WINDOWS_NTFS
@@ -1500,12 +1501,14 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const OPSYS_WINDOWS_NTFS = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @cvalue ZIP_OPSYS_WINDOWS_NTFS
      * @link ziparchive.constants.opsys
      */
     #[\Since('8.3')]
     public const int OPSYS_WINDOWS_NTFS = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @var int
      * @cvalue ZIP_OPSYS_MVS
@@ -1514,12 +1517,14 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const OPSYS_MVS = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @cvalue ZIP_OPSYS_MVS
      * @link ziparchive.constants.opsys
      */
     #[\Since('8.3')]
     public const int OPSYS_MVS = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @var int
      * @cvalue ZIP_OPSYS_VSE
@@ -1528,12 +1533,14 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const OPSYS_VSE = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @cvalue ZIP_OPSYS_VSE
      * @link ziparchive.constants.opsys
      */
     #[\Since('8.3')]
     public const int OPSYS_VSE = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @var int
      * @cvalue ZIP_OPSYS_ACORN_RISC
@@ -1542,12 +1549,14 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const OPSYS_ACORN_RISC = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @cvalue ZIP_OPSYS_ACORN_RISC
      * @link ziparchive.constants.opsys
      */
     #[\Since('8.3')]
     public const int OPSYS_ACORN_RISC = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @var int
      * @cvalue ZIP_OPSYS_VFAT
@@ -1556,12 +1565,14 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const OPSYS_VFAT = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @cvalue ZIP_OPSYS_VFAT
      * @link ziparchive.constants.opsys
      */
     #[\Since('8.3')]
     public const int OPSYS_VFAT = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @var int
      * @cvalue ZIP_OPSYS_ALTERNATE_MVS
@@ -1570,12 +1581,14 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const OPSYS_ALTERNATE_MVS = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @cvalue ZIP_OPSYS_ALTERNATE_MVS
      * @link ziparchive.constants.opsys
      */
     #[\Since('8.3')]
     public const int OPSYS_ALTERNATE_MVS = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @var int
      * @cvalue ZIP_OPSYS_BEOS
@@ -1584,12 +1597,14 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const OPSYS_BEOS = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @cvalue ZIP_OPSYS_BEOS
      * @link ziparchive.constants.opsys
      */
     #[\Since('8.3')]
     public const int OPSYS_BEOS = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @var int
      * @cvalue ZIP_OPSYS_TANDEM
@@ -1598,12 +1613,14 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const OPSYS_TANDEM = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @cvalue ZIP_OPSYS_TANDEM
      * @link ziparchive.constants.opsys
      */
     #[\Since('8.3')]
     public const int OPSYS_TANDEM = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @var int
      * @cvalue ZIP_OPSYS_OS_400
@@ -1612,12 +1629,14 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const OPSYS_OS_400 = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @cvalue ZIP_OPSYS_OS_400
      * @link ziparchive.constants.opsys
      */
     #[\Since('8.3')]
     public const int OPSYS_OS_400 = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @var int
      * @cvalue ZIP_OPSYS_OS_X
@@ -1626,12 +1645,14 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const OPSYS_OS_X = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @cvalue ZIP_OPSYS_OS_X
      * @link ziparchive.constants.opsys
      */
     #[\Since('8.3')]
     public const int OPSYS_OS_X = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @var int
      * @cvalue ZIP_OPSYS_DEFAULT
@@ -1640,13 +1661,13 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const OPSYS_DEFAULT = UNKNOWN;
+    #ifdef ZIP_OPSYS_DEFAULT
     /**
      * @cvalue ZIP_OPSYS_DEFAULT
      * @link ziparchive.constants.opsys
      */
     #[\Since('8.3')]
     public const int OPSYS_DEFAULT = UNKNOWN;
-    #endif
     /**
      * @var int
      * @cvalue ZIP_EM_NONE
@@ -1654,7 +1675,6 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const EM_NONE = UNKNOWN;
-    #endif
     /**
      * @cvalue ZIP_EM_NONE
      */
@@ -1686,6 +1706,7 @@ class ZipArchive
      */
     #[\Since('8.3')]
     public const int EM_AES_128 = UNKNOWN;
+    #ifdef HAVE_ENCRYPTION
     /**
      * @var int
      * @cvalue ZIP_EM_AES_192
@@ -1693,11 +1714,13 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const EM_AES_192 = UNKNOWN;
+    #ifdef HAVE_ENCRYPTION
     /**
      * @cvalue ZIP_EM_AES_192
      */
     #[\Since('8.3')]
     public const int EM_AES_192 = UNKNOWN;
+    #ifdef HAVE_ENCRYPTION
     /**
      * @var int
      * @cvalue ZIP_EM_AES_256
@@ -1705,12 +1728,12 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const EM_AES_256 = UNKNOWN;
+    #ifdef HAVE_ENCRYPTION
     /**
      * @cvalue ZIP_EM_AES_256
      */
     #[\Since('8.3')]
     public const int EM_AES_256 = UNKNOWN;
-    #endif
     /**
      * @var int
      * @cvalue ZIP_EM_UNKNOWN
@@ -1718,7 +1741,6 @@ class ZipArchive
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const EM_UNKNOWN = UNKNOWN;
-    #endif
     /**
      * @cvalue ZIP_EM_UNKNOWN
      */
@@ -1757,16 +1779,14 @@ class ZipArchive
      */
     #[\Since('8.6')]
     public const int FL_OPEN_FILE_NOW = UNKNOWN;
-    #endif
-    /* since 1.10.0 */
     #ifdef ZIP_ER_DATA_LENGTH
+    /* since 1.10.0 */
     /**
      * N Unexpected length of data
      * @cvalue ZIP_ER_DATA_LENGTH
      */
     #[\Since('8.3')]
     public const int ER_DATA_LENGTH = UNKNOWN;
-    #endif
     #ifdef ZIP_ER_NOT_ALLOWED
     /**
      * Not allowed in torrentzip
@@ -1774,7 +1794,6 @@ class ZipArchive
      */
     #[\Since('8.3')]
     public const int ER_NOT_ALLOWED = UNKNOWN;
-    #endif
     #ifdef ZIP_AFL_RDONLY
     /**
      * read only -- cannot be cleared
@@ -1782,7 +1801,6 @@ class ZipArchive
      */
     #[\Since('8.3')]
     public const int AFL_RDONLY = UNKNOWN;
-    #endif
     #ifdef ZIP_AFL_IS_TORRENTZIP
     /**
      * current archive is torrentzipped
@@ -1790,7 +1808,6 @@ class ZipArchive
      */
     #[\Since('8.3')]
     public const int AFL_IS_TORRENTZIP = UNKNOWN;
-    #endif
     #ifdef ZIP_AFL_WANT_TORRENTZIP
     /**
      * write archive in torrentzip format
@@ -1798,7 +1815,6 @@ class ZipArchive
      */
     #[\Since('8.3')]
     public const int AFL_WANT_TORRENTZIP = UNKNOWN;
-    #endif
     #ifdef ZIP_AFL_CREATE_OR_KEEP_FILE_FOR_EMPTY_ARCHIVE
     /**
      * don't remove file if archive is empty
@@ -1811,14 +1827,13 @@ class ZipArchive
      */
     #[\Since('8.3')]
     public const int LENGTH_TO_END = UNKNOWN;
-    /* since 1.10.1 */
     #ifdef ZIP_LENGTH_UNCHECKED
+    /* since 1.10.1 */
     /**
      * @cvalue ZIP_LENGTH_UNCHECKED
      */
     #[\Since('8.3')]
     public const int LENGTH_UNCHECKED = UNKNOWN;
-    #endif
     #ifdef ZIP_ER_TRUNCATED_ZIP
     /**
      * Possibly truncated or corrupted zip archive

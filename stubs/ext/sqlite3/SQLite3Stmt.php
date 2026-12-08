@@ -72,10 +72,12 @@ class SQLite3Stmt
     public function busy(): bool
     {
     }
+    #if SQLITE_VERSION_NUMBER >= 3043000
     #[\Since('8.5')]
     public function explain(): int
     {
     }
+    #if SQLITE_VERSION_NUMBER >= 3043000
     #[\Since('8.5')]
     public function setExplain(int $mode): bool
     {
@@ -83,8 +85,10 @@ class SQLite3Stmt
     #if SQLITE_VERSION_NUMBER >= 3043000
     #[\Since('8.5')]
     public const int EXPLAIN_MODE_PREPARED = 0;
+    #if SQLITE_VERSION_NUMBER >= 3043000
     #[\Since('8.5')]
     public const int EXPLAIN_MODE_EXPLAIN = 1;
+    #if SQLITE_VERSION_NUMBER >= 3043000
     #[\Since('8.5')]
     public const int EXPLAIN_MODE_EXPLAIN_QUERY_PLAN = 2;
 }

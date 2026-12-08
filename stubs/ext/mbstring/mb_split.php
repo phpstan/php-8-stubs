@@ -1,9 +1,11 @@
 <?php 
 
+#ifdef HAVE_MBREGEX
 #[\Until('8.6')]
 function mb_split(string $pattern, string $string, int $limit = -1): array|false
 {
 }
+#ifdef HAVE_MBREGEX
 /**
  * @return array<int, string>|false
  * @refcount 1

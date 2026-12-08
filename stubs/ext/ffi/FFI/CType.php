@@ -109,7 +109,6 @@ final class CType
     /** @cvalue ZEND_FFI_TYPE_LONGDOUBLE */
     #[\Since('8.3')]
     public const int TYPE_LONGDOUBLE = UNKNOWN;
-    #endif
     /**
      * @var int
      * @cvalue ZEND_FFI_TYPE_UINT8
@@ -117,7 +116,6 @@ final class CType
     #[\Since('8.2')]
     #[\Until('8.3')]
     public const TYPE_UINT8 = UNKNOWN;
-    #endif
     /** @cvalue ZEND_FFI_TYPE_UINT8 */
     #[\Since('8.3')]
     public const int TYPE_UINT8 = UNKNOWN;

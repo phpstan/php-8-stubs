@@ -109,7 +109,6 @@ class IntlChar
     public static function getBidiPairedBracket(int|string $codepoint)
     {
     }
-    #endif
     /**
      * @tentative-return-type
      * @return (int | null)
@@ -675,7 +674,6 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const PROPERTY_JOIN_CONTROL = UNKNOWN;
-    #endif
     /** @cvalue UCHAR_JOIN_CONTROL */
     #[\Since('8.4')]
     public const int PROPERTY_JOIN_CONTROL = UNKNOWN;
@@ -1281,7 +1279,6 @@ class IntlChar
     /** @cvalue UCHAR_BIDI_PAIRED_BRACKET_TYPE */
     #[\Since('8.4')]
     public const int PROPERTY_BIDI_PAIRED_BRACKET_TYPE = UNKNOWN;
-    #endif
     /**
      * @var int
      * @cvalue UCHAR_INT_LIMIT
@@ -1289,7 +1286,6 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const PROPERTY_INT_LIMIT = UNKNOWN;
-    #endif
     /** @cvalue UCHAR_INT_LIMIT */
     #[\Since('8.4')]
     public const int PROPERTY_INT_LIMIT = UNKNOWN;
@@ -1505,7 +1501,6 @@ class IntlChar
     /** @cvalue UCHAR_BIDI_PAIRED_BRACKET */
     #[\Since('8.4')]
     public const int PROPERTY_BIDI_PAIRED_BRACKET = UNKNOWN;
-    #endif
     /**
      * @var int
      * @cvalue UCHAR_STRING_LIMIT
@@ -1513,7 +1508,6 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const PROPERTY_STRING_LIMIT = UNKNOWN;
-    #endif
     /** @cvalue UCHAR_STRING_LIMIT */
     #[\Since('8.4')]
     public const int PROPERTY_STRING_LIMIT = UNKNOWN;
@@ -2079,6 +2073,7 @@ class IntlChar
     /** @cvalue U_FIRST_STRONG_ISOLATE */
     #[\Since('8.4')]
     public const int CHAR_DIRECTION_FIRST_STRONG_ISOLATE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 52
     /**
      * @var int
      * @cvalue U_LEFT_TO_RIGHT_ISOLATE
@@ -2086,9 +2081,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const CHAR_DIRECTION_LEFT_TO_RIGHT_ISOLATE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 52
     /** @cvalue U_LEFT_TO_RIGHT_ISOLATE */
     #[\Since('8.4')]
     public const int CHAR_DIRECTION_LEFT_TO_RIGHT_ISOLATE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 52
     /**
      * @var int
      * @cvalue U_RIGHT_TO_LEFT_ISOLATE
@@ -2096,9 +2093,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const CHAR_DIRECTION_RIGHT_TO_LEFT_ISOLATE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 52
     /** @cvalue U_RIGHT_TO_LEFT_ISOLATE */
     #[\Since('8.4')]
     public const int CHAR_DIRECTION_RIGHT_TO_LEFT_ISOLATE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 52
     /**
      * @var int
      * @cvalue U_POP_DIRECTIONAL_ISOLATE
@@ -2106,10 +2105,10 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const CHAR_DIRECTION_POP_DIRECTIONAL_ISOLATE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 52
     /** @cvalue U_POP_DIRECTIONAL_ISOLATE */
     #[\Since('8.4')]
     public const int CHAR_DIRECTION_POP_DIRECTIONAL_ISOLATE = UNKNOWN;
-    #endif
     /**
      * @var int
      * @cvalue U_CHAR_DIRECTION_COUNT
@@ -2117,7 +2116,6 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const CHAR_DIRECTION_CHAR_DIRECTION_COUNT = UNKNOWN;
-    #endif
     /** @cvalue U_CHAR_DIRECTION_COUNT */
     #[\Since('8.4')]
     public const int CHAR_DIRECTION_CHAR_DIRECTION_COUNT = UNKNOWN;
@@ -4363,6 +4361,7 @@ class IntlChar
     /** @cvalue UBLOCK_BASSA_VAH */
     #[\Since('8.4')]
     public const int BLOCK_CODE_BASSA_VAH = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_CAUCASIAN_ALBANIAN
@@ -4370,9 +4369,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_CAUCASIAN_ALBANIAN = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_CAUCASIAN_ALBANIAN */
     #[\Since('8.4')]
     public const int BLOCK_CODE_CAUCASIAN_ALBANIAN = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_COPTIC_EPACT_NUMBERS
@@ -4380,9 +4381,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_COPTIC_EPACT_NUMBERS = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_COPTIC_EPACT_NUMBERS */
     #[\Since('8.4')]
     public const int BLOCK_CODE_COPTIC_EPACT_NUMBERS = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_COMBINING_DIACRITICAL_MARKS_EXTENDED
@@ -4390,9 +4393,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_COMBINING_DIACRITICAL_MARKS_EXTENDED = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_COMBINING_DIACRITICAL_MARKS_EXTENDED */
     #[\Since('8.4')]
     public const int BLOCK_CODE_COMBINING_DIACRITICAL_MARKS_EXTENDED = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_DUPLOYAN
@@ -4400,9 +4405,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_DUPLOYAN = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_DUPLOYAN */
     #[\Since('8.4')]
     public const int BLOCK_CODE_DUPLOYAN = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_ELBASAN
@@ -4410,9 +4417,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_ELBASAN = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_ELBASAN */
     #[\Since('8.4')]
     public const int BLOCK_CODE_ELBASAN = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_GEOMETRIC_SHAPES_EXTENDED
@@ -4420,9 +4429,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_GEOMETRIC_SHAPES_EXTENDED = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_GEOMETRIC_SHAPES_EXTENDED */
     #[\Since('8.4')]
     public const int BLOCK_CODE_GEOMETRIC_SHAPES_EXTENDED = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_GRANTHA
@@ -4430,9 +4441,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_GRANTHA = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_GRANTHA */
     #[\Since('8.4')]
     public const int BLOCK_CODE_GRANTHA = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_KHOJKI
@@ -4440,9 +4453,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_KHOJKI = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_KHOJKI */
     #[\Since('8.4')]
     public const int BLOCK_CODE_KHOJKI = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_KHUDAWADI
@@ -4450,9 +4465,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_KHUDAWADI = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_KHUDAWADI */
     #[\Since('8.4')]
     public const int BLOCK_CODE_KHUDAWADI = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_LATIN_EXTENDED_E
@@ -4460,9 +4477,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_LATIN_EXTENDED_E = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_LATIN_EXTENDED_E */
     #[\Since('8.4')]
     public const int BLOCK_CODE_LATIN_EXTENDED_E = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_LINEAR_A
@@ -4470,9 +4489,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_LINEAR_A = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_LINEAR_A */
     #[\Since('8.4')]
     public const int BLOCK_CODE_LINEAR_A = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_MAHAJANI
@@ -4480,9 +4501,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_MAHAJANI = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_MAHAJANI */
     #[\Since('8.4')]
     public const int BLOCK_CODE_MAHAJANI = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_MANICHAEAN
@@ -4490,9 +4513,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_MANICHAEAN = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_MANICHAEAN */
     #[\Since('8.4')]
     public const int BLOCK_CODE_MANICHAEAN = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_MENDE_KIKAKUI
@@ -4500,9 +4525,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_MENDE_KIKAKUI = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_MENDE_KIKAKUI */
     #[\Since('8.4')]
     public const int BLOCK_CODE_MENDE_KIKAKUI = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_MODI
@@ -4510,9 +4537,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_MODI = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_MODI */
     #[\Since('8.4')]
     public const int BLOCK_CODE_MODI = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_MRO
@@ -4520,9 +4549,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_MRO = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_MRO */
     #[\Since('8.4')]
     public const int BLOCK_CODE_MRO = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_MYANMAR_EXTENDED_B
@@ -4530,9 +4561,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_MYANMAR_EXTENDED_B = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_MYANMAR_EXTENDED_B */
     #[\Since('8.4')]
     public const int BLOCK_CODE_MYANMAR_EXTENDED_B = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_NABATAEAN
@@ -4540,9 +4573,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_NABATAEAN = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_NABATAEAN */
     #[\Since('8.4')]
     public const int BLOCK_CODE_NABATAEAN = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_OLD_NORTH_ARABIAN
@@ -4550,9 +4585,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_OLD_NORTH_ARABIAN = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_OLD_NORTH_ARABIAN */
     #[\Since('8.4')]
     public const int BLOCK_CODE_OLD_NORTH_ARABIAN = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_OLD_PERMIC
@@ -4560,9 +4597,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_OLD_PERMIC = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_OLD_PERMIC */
     #[\Since('8.4')]
     public const int BLOCK_CODE_OLD_PERMIC = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_ORNAMENTAL_DINGBATS
@@ -4570,9 +4609,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_ORNAMENTAL_DINGBATS = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_ORNAMENTAL_DINGBATS */
     #[\Since('8.4')]
     public const int BLOCK_CODE_ORNAMENTAL_DINGBATS = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_PAHAWH_HMONG
@@ -4580,9 +4621,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_PAHAWH_HMONG = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_PAHAWH_HMONG */
     #[\Since('8.4')]
     public const int BLOCK_CODE_PAHAWH_HMONG = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_PALMYRENE
@@ -4590,9 +4633,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_PALMYRENE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_PALMYRENE */
     #[\Since('8.4')]
     public const int BLOCK_CODE_PALMYRENE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_PAU_CIN_HAU
@@ -4600,9 +4645,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_PAU_CIN_HAU = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_PAU_CIN_HAU */
     #[\Since('8.4')]
     public const int BLOCK_CODE_PAU_CIN_HAU = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_PSALTER_PAHLAVI
@@ -4610,9 +4657,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_PSALTER_PAHLAVI = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_PSALTER_PAHLAVI */
     #[\Since('8.4')]
     public const int BLOCK_CODE_PSALTER_PAHLAVI = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_SHORTHAND_FORMAT_CONTROLS
@@ -4620,9 +4669,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_SHORTHAND_FORMAT_CONTROLS = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_SHORTHAND_FORMAT_CONTROLS */
     #[\Since('8.4')]
     public const int BLOCK_CODE_SHORTHAND_FORMAT_CONTROLS = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_SIDDHAM
@@ -4630,9 +4681,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_SIDDHAM = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_SIDDHAM */
     #[\Since('8.4')]
     public const int BLOCK_CODE_SIDDHAM = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_SINHALA_ARCHAIC_NUMBERS
@@ -4640,9 +4693,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_SINHALA_ARCHAIC_NUMBERS = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_SINHALA_ARCHAIC_NUMBERS */
     #[\Since('8.4')]
     public const int BLOCK_CODE_SINHALA_ARCHAIC_NUMBERS = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_SUPPLEMENTAL_ARROWS_C
@@ -4650,9 +4705,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_SUPPLEMENTAL_ARROWS_C = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_SUPPLEMENTAL_ARROWS_C */
     #[\Since('8.4')]
     public const int BLOCK_CODE_SUPPLEMENTAL_ARROWS_C = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_TIRHUTA
@@ -4660,9 +4717,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_TIRHUTA = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_TIRHUTA */
     #[\Since('8.4')]
     public const int BLOCK_CODE_TIRHUTA = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue UBLOCK_WARANG_CITI
@@ -4670,10 +4729,10 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_WARANG_CITI = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue UBLOCK_WARANG_CITI */
     #[\Since('8.4')]
     public const int BLOCK_CODE_WARANG_CITI = UNKNOWN;
-    #endif
     /**
      * @var int
      * @cvalue UBLOCK_COUNT
@@ -4681,7 +4740,6 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BLOCK_CODE_COUNT = UNKNOWN;
-    #endif
     /** @cvalue UBLOCK_COUNT */
     #[\Since('8.4')]
     public const int BLOCK_CODE_COUNT = UNKNOWN;
@@ -4695,8 +4753,8 @@ class IntlChar
     /** @cvalue UBLOCK_INVALID_CODE */
     #[\Since('8.4')]
     public const int BLOCK_CODE_INVALID_CODE = UNKNOWN;
-    /* UBidiPairedBracketType - http://icu-project.org/apiref/icu4c/uchar_8h.html#af954219aa1df452657ec355221c6703d */
     #if U_ICU_VERSION_MAJOR_NUM >= 52
+    /* UBidiPairedBracketType - http://icu-project.org/apiref/icu4c/uchar_8h.html#af954219aa1df452657ec355221c6703d */
     /**
      * @var int
      * @cvalue U_BPT_NONE
@@ -4704,11 +4762,12 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BPT_NONE = UNKNOWN;
-    /* UBidiPairedBracketType - http://icu-project.org/apiref/icu4c/uchar_8h.html#af954219aa1df452657ec355221c6703d */
     #if U_ICU_VERSION_MAJOR_NUM >= 52
+    /* UBidiPairedBracketType - http://icu-project.org/apiref/icu4c/uchar_8h.html#af954219aa1df452657ec355221c6703d */
     /** @cvalue U_BPT_NONE */
     #[\Since('8.4')]
     public const int BPT_NONE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 52
     /**
      * @var int
      * @cvalue U_BPT_OPEN
@@ -4716,9 +4775,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BPT_OPEN = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 52
     /** @cvalue U_BPT_OPEN */
     #[\Since('8.4')]
     public const int BPT_OPEN = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 52
     /**
      * @var int
      * @cvalue U_BPT_CLOSE
@@ -4726,9 +4787,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BPT_CLOSE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 52
     /** @cvalue U_BPT_CLOSE */
     #[\Since('8.4')]
     public const int BPT_CLOSE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 52
     /**
      * @var int
      * @cvalue U_BPT_COUNT
@@ -4736,10 +4799,10 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const BPT_COUNT = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 52
     /** @cvalue U_BPT_COUNT */
     #[\Since('8.4')]
     public const int BPT_COUNT = UNKNOWN;
-    #endif
     /* UEastAsianWidth - http://icu-project.org/apiref/icu4c/uchar_8h.html#a95cc2ca2f9cfd6d0c63eee2c65951333 */
     /**
      * @var int
@@ -4748,7 +4811,6 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const EA_NEUTRAL = UNKNOWN;
-    #endif
     /* UEastAsianWidth - http://icu-project.org/apiref/icu4c/uchar_8h.html#a95cc2ca2f9cfd6d0c63eee2c65951333 */
     /** @cvalue U_EA_NEUTRAL */
     #[\Since('8.4')]
@@ -5765,6 +5827,7 @@ class IntlChar
     /** @cvalue U_JG_MANICHAEAN_ALEPH */
     #[\Since('8.4')]
     public const int JG_MANICHAEAN_ALEPH = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue U_JG_MANICHAEAN_AYIN
@@ -5772,9 +5835,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_MANICHAEAN_AYIN = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue U_JG_MANICHAEAN_AYIN */
     #[\Since('8.4')]
     public const int JG_MANICHAEAN_AYIN = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue U_JG_MANICHAEAN_BETH
@@ -5782,9 +5847,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_MANICHAEAN_BETH = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue U_JG_MANICHAEAN_BETH */
     #[\Since('8.4')]
     public const int JG_MANICHAEAN_BETH = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue U_JG_MANICHAEAN_DALETH
@@ -5792,9 +5859,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_MANICHAEAN_DALETH = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue U_JG_MANICHAEAN_DALETH */
     #[\Since('8.4')]
     public const int JG_MANICHAEAN_DALETH = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue U_JG_MANICHAEAN_DHAMEDH
@@ -5802,9 +5871,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_MANICHAEAN_DHAMEDH = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue U_JG_MANICHAEAN_DHAMEDH */
     #[\Since('8.4')]
     public const int JG_MANICHAEAN_DHAMEDH = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue U_JG_MANICHAEAN_FIVE
@@ -5812,9 +5883,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_MANICHAEAN_FIVE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue U_JG_MANICHAEAN_FIVE */
     #[\Since('8.4')]
     public const int JG_MANICHAEAN_FIVE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue U_JG_MANICHAEAN_GIMEL
@@ -5822,9 +5895,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_MANICHAEAN_GIMEL = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue U_JG_MANICHAEAN_GIMEL */
     #[\Since('8.4')]
     public const int JG_MANICHAEAN_GIMEL = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue U_JG_MANICHAEAN_HETH
@@ -5832,9 +5907,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_MANICHAEAN_HETH = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue U_JG_MANICHAEAN_HETH */
     #[\Since('8.4')]
     public const int JG_MANICHAEAN_HETH = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue U_JG_MANICHAEAN_HUNDRED
@@ -5842,9 +5919,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_MANICHAEAN_HUNDRED = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue U_JG_MANICHAEAN_HUNDRED */
     #[\Since('8.4')]
     public const int JG_MANICHAEAN_HUNDRED = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue U_JG_MANICHAEAN_KAPH
@@ -5852,9 +5931,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_MANICHAEAN_KAPH = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue U_JG_MANICHAEAN_KAPH */
     #[\Since('8.4')]
     public const int JG_MANICHAEAN_KAPH = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue U_JG_MANICHAEAN_LAMEDH
@@ -5862,9 +5943,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_MANICHAEAN_LAMEDH = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue U_JG_MANICHAEAN_LAMEDH */
     #[\Since('8.4')]
     public const int JG_MANICHAEAN_LAMEDH = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue U_JG_MANICHAEAN_MEM
@@ -5872,9 +5955,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_MANICHAEAN_MEM = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue U_JG_MANICHAEAN_MEM */
     #[\Since('8.4')]
     public const int JG_MANICHAEAN_MEM = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue U_JG_MANICHAEAN_NUN
@@ -5882,9 +5967,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_MANICHAEAN_NUN = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue U_JG_MANICHAEAN_NUN */
     #[\Since('8.4')]
     public const int JG_MANICHAEAN_NUN = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue U_JG_MANICHAEAN_ONE
@@ -5892,9 +5979,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_MANICHAEAN_ONE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue U_JG_MANICHAEAN_ONE */
     #[\Since('8.4')]
     public const int JG_MANICHAEAN_ONE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue U_JG_MANICHAEAN_PE
@@ -5902,9 +5991,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_MANICHAEAN_PE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue U_JG_MANICHAEAN_PE */
     #[\Since('8.4')]
     public const int JG_MANICHAEAN_PE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue U_JG_MANICHAEAN_QOPH
@@ -5912,9 +6003,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_MANICHAEAN_QOPH = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue U_JG_MANICHAEAN_QOPH */
     #[\Since('8.4')]
     public const int JG_MANICHAEAN_QOPH = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue U_JG_MANICHAEAN_RESH
@@ -5922,9 +6015,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_MANICHAEAN_RESH = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue U_JG_MANICHAEAN_RESH */
     #[\Since('8.4')]
     public const int JG_MANICHAEAN_RESH = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue U_JG_MANICHAEAN_SADHE
@@ -5932,9 +6027,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_MANICHAEAN_SADHE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue U_JG_MANICHAEAN_SADHE */
     #[\Since('8.4')]
     public const int JG_MANICHAEAN_SADHE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue U_JG_MANICHAEAN_SAMEKH
@@ -5942,9 +6039,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_MANICHAEAN_SAMEKH = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue U_JG_MANICHAEAN_SAMEKH */
     #[\Since('8.4')]
     public const int JG_MANICHAEAN_SAMEKH = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue U_JG_MANICHAEAN_TAW
@@ -5952,9 +6051,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_MANICHAEAN_TAW = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue U_JG_MANICHAEAN_TAW */
     #[\Since('8.4')]
     public const int JG_MANICHAEAN_TAW = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue U_JG_MANICHAEAN_TEN
@@ -5962,9 +6063,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_MANICHAEAN_TEN = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue U_JG_MANICHAEAN_TEN */
     #[\Since('8.4')]
     public const int JG_MANICHAEAN_TEN = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue U_JG_MANICHAEAN_TETH
@@ -5972,9 +6075,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_MANICHAEAN_TETH = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue U_JG_MANICHAEAN_TETH */
     #[\Since('8.4')]
     public const int JG_MANICHAEAN_TETH = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue U_JG_MANICHAEAN_THAMEDH
@@ -5982,9 +6087,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_MANICHAEAN_THAMEDH = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue U_JG_MANICHAEAN_THAMEDH */
     #[\Since('8.4')]
     public const int JG_MANICHAEAN_THAMEDH = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue U_JG_MANICHAEAN_TWENTY
@@ -5992,9 +6099,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_MANICHAEAN_TWENTY = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue U_JG_MANICHAEAN_TWENTY */
     #[\Since('8.4')]
     public const int JG_MANICHAEAN_TWENTY = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue U_JG_MANICHAEAN_WAW
@@ -6002,9 +6111,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_MANICHAEAN_WAW = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue U_JG_MANICHAEAN_WAW */
     #[\Since('8.4')]
     public const int JG_MANICHAEAN_WAW = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue U_JG_MANICHAEAN_YODH
@@ -6012,9 +6123,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_MANICHAEAN_YODH = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue U_JG_MANICHAEAN_YODH */
     #[\Since('8.4')]
     public const int JG_MANICHAEAN_YODH = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue U_JG_MANICHAEAN_ZAYIN
@@ -6022,9 +6135,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_MANICHAEAN_ZAYIN = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue U_JG_MANICHAEAN_ZAYIN */
     #[\Since('8.4')]
     public const int JG_MANICHAEAN_ZAYIN = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /**
      * @var int
      * @cvalue U_JG_STRAIGHT_WAW
@@ -6032,10 +6147,10 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_STRAIGHT_WAW = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 54
     /** @cvalue U_JG_STRAIGHT_WAW */
     #[\Since('8.4')]
     public const int JG_STRAIGHT_WAW = UNKNOWN;
-    #endif
     /**
      * @var int
      * @cvalue U_JG_COUNT
@@ -6043,7 +6158,6 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const JG_COUNT = UNKNOWN;
-    #endif
     /** @cvalue U_JG_COUNT */
     #[\Since('8.4')]
     public const int JG_COUNT = UNKNOWN;
@@ -6343,6 +6457,7 @@ class IntlChar
     /** @cvalue U_WB_HEBREW_LETTER */
     #[\Since('8.4')]
     public const int WB_HEBREW_LETTER = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 52
     /**
      * @var int
      * @cvalue U_WB_SINGLE_QUOTE
@@ -6350,9 +6465,11 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const WB_SINGLE_QUOTE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 52
     /** @cvalue U_WB_SINGLE_QUOTE */
     #[\Since('8.4')]
     public const int WB_SINGLE_QUOTE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 52
     /**
      * @var int
      * @cvalue U_WB_DOUBLE_QUOTE
@@ -6360,10 +6477,10 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const WB_DOUBLE_QUOTE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 52
     /** @cvalue U_WB_DOUBLE_QUOTE */
     #[\Since('8.4')]
     public const int WB_DOUBLE_QUOTE = UNKNOWN;
-    #endif
     /**
      * @var int
      * @cvalue U_WB_COUNT
@@ -6371,7 +6488,6 @@ class IntlChar
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const WB_COUNT = UNKNOWN;
-    #endif
     /** @cvalue U_WB_COUNT */
     #[\Since('8.4')]
     public const int WB_COUNT = UNKNOWN;
@@ -7109,9 +7225,11 @@ class IntlChar
     /** @cvalue UCHAR_IDS_UNARY_OPERATOR */
     #[\Since('8.4')]
     public const int PROPERTY_IDS_UNARY_OPERATOR = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 74
     /** @cvalue UCHAR_ID_COMPAT_MATH_START */
     #[\Since('8.4')]
     public const int PROPERTY_ID_COMPAT_MATH_START = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 74
     /** @cvalue UCHAR_ID_COMPAT_MATH_CONTINUE */
     #[\Since('8.4')]
     public const int PROPERTY_ID_COMPAT_MATH_CONTINUE = UNKNOWN;

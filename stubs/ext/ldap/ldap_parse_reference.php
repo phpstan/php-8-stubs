@@ -1,5 +1,6 @@
 <?php 
 
+#if (LDAP_API_VERSION > 2000) || defined(HAVE_ORALDAP)
 #ifdef HAVE_LDAP_PARSE_REFERENCE
 /**
  * @param resource $ldap
@@ -10,6 +11,7 @@
 function ldap_parse_reference($ldap, $entry, &$referrals): bool
 {
 }
+#if (LDAP_API_VERSION > 2000) || defined(HAVE_ORALDAP)
 #ifdef HAVE_LDAP_PARSE_REFERENCE
 /** @param array $referrals */
 #[\Since('8.1')]

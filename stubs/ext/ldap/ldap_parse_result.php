@@ -1,6 +1,6 @@
 <?php 
 
-#endif
+#if (LDAP_API_VERSION > 2000) || defined(HAVE_ORALDAP)
 #ifdef HAVE_LDAP_PARSE_RESULT
 /**
  * @param resource $ldap
@@ -15,7 +15,7 @@
 function ldap_parse_result($ldap, $result, &$error_code, &$matched_dn = null, &$error_message = null, &$referrals = null, &$controls = null): bool
 {
 }
-#endif
+#if (LDAP_API_VERSION > 2000) || defined(HAVE_ORALDAP)
 #ifdef HAVE_LDAP_PARSE_RESULT
 /**
  * @param int $error_code

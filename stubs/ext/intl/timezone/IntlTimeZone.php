@@ -179,6 +179,7 @@ class IntlTimeZone
     public static function getWindowsID(string $timezoneId)
     {
     }
+    #if U_ICU_VERSION_MAJOR_NUM >= 52
     /**
      * @tentative-return-type
      * @alias intltz_get_id_for_windows_id
@@ -187,7 +188,6 @@ class IntlTimeZone
     public static function getIDForWindowsID(string $timezoneId, ?string $region = null)
     {
     }
-    #endif
     /**
      * @tentative-return-type
      * @alias intltz_has_same_rules

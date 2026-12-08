@@ -1,7 +1,7 @@
 <?php 
 
-/* proc_open.c */
 #ifdef PHP_CAN_SUPPORT_PROC_OPEN
+/* proc_open.c */
 /**
  * @param array $pipes
  * @return resource|false

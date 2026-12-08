@@ -1,6 +1,5 @@
 <?php 
 
-#endif
 #ifdef HAVE_LDAP_PARSE_EXTENDED_RESULT
 /**
  * @param resource $ldap
@@ -12,7 +11,6 @@
 function ldap_parse_exop($ldap, $result, &$response_data = null, &$response_oid = null): bool
 {
 }
-#endif
 #ifdef HAVE_LDAP_PARSE_EXTENDED_RESULT
 /**
  * @param string $response_data

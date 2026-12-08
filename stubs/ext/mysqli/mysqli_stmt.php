@@ -103,6 +103,7 @@ class mysqli_stmt
     public function more_results()
     {
     }
+    #if defined(MYSQLI_USE_MYSQLND)
     /**
      * @tentative-return-type
      * @alias mysqli_stmt_next_result
@@ -111,7 +112,6 @@ class mysqli_stmt
     public function next_result()
     {
     }
-    #endif
     /**
      * @tentative-return-type
      * @alias mysqli_stmt_num_rows

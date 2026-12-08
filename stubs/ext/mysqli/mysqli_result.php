@@ -60,7 +60,6 @@ class mysqli_result implements \IteratorAggregate
     public function fetch_all(int $mode = MYSQLI_NUM)
     {
     }
-    #endif
     /**
      * @return array|null|false
      * @alias mysqli_fetch_array

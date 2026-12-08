@@ -1,9 +1,11 @@
 <?php 
 
+#ifdef HAVE_MBREGEX
 #[\Until('8.6')]
 function mb_ereg_search_getregs(): array|false
 {
 }
+#ifdef HAVE_MBREGEX
 /**
  * @return array<int|string, string|false>|false
  * @refcount 1

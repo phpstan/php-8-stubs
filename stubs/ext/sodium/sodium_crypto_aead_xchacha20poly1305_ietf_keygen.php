@@ -1,5 +1,6 @@
 <?php 
 
+#ifdef crypto_aead_xchacha20poly1305_IETF_NPUBBYTES
 function sodium_crypto_aead_xchacha20poly1305_ietf_keygen(): string
 {
 }

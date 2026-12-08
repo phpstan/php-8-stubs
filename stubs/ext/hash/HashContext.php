@@ -1,6 +1,5 @@
 <?php 
 
-#endif
 final class HashContext
 {
     private function __construct()

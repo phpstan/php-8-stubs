@@ -124,6 +124,7 @@ class DOMDocument extends \DOMNode implements \DOMParentNode
     public function loadHTML(string $source, int $options = 0)
     {
     }
+    #ifdef LIBXML_HTML_ENABLED
     /**
      * @tentative-return-type
      * @return (DOMDocument | bool)
@@ -131,6 +132,7 @@ class DOMDocument extends \DOMNode implements \DOMParentNode
     public function loadHTMLFile(string $filename, int $options = 0)
     {
     }
+    #ifdef LIBXML_HTML_ENABLED
     /**
      * @tentative-return-type
      * @return (string | false)
@@ -138,6 +140,7 @@ class DOMDocument extends \DOMNode implements \DOMParentNode
     public function saveHTML(?DOMNode $node = null)
     {
     }
+    #ifdef LIBXML_HTML_ENABLED
     /**
      * @tentative-return-type
      * @return (int | false)
@@ -145,7 +148,6 @@ class DOMDocument extends \DOMNode implements \DOMParentNode
     public function saveHTMLFile(string $filename)
     {
     }
-    #endif
     /**
      * @tentative-return-type
      * @return (string | false)
@@ -161,6 +163,7 @@ class DOMDocument extends \DOMNode implements \DOMParentNode
     public function schemaValidate(string $filename, int $flags = 0)
     {
     }
+    #ifdef LIBXML_SCHEMAS_ENABLED
     /**
      * @tentative-return-type
      * @return bool
@@ -168,6 +171,7 @@ class DOMDocument extends \DOMNode implements \DOMParentNode
     public function schemaValidateSource(string $source, int $flags = 0)
     {
     }
+    #ifdef LIBXML_SCHEMAS_ENABLED
     /**
      * @tentative-return-type
      * @return bool
@@ -175,6 +179,7 @@ class DOMDocument extends \DOMNode implements \DOMParentNode
     public function relaxNGValidate(string $filename)
     {
     }
+    #ifdef LIBXML_SCHEMAS_ENABLED
     /**
      * @tentative-return-type
      * @return bool
@@ -182,7 +187,6 @@ class DOMDocument extends \DOMNode implements \DOMParentNode
     public function relaxNGValidateSource(string $source)
     {
     }
-    #endif
     /**
      * @tentative-return-type
      * @return bool

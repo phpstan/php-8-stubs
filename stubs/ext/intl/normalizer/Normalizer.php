@@ -120,6 +120,7 @@ class Normalizer
     /** @cvalue NORMALIZER_FORM_KC_CF */
     #[\Since('8.4')]
     public const int FORM_KC_CF = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 56
     /**
      * @var int
      * @cvalue NORMALIZER_NFKC_CF
@@ -127,6 +128,7 @@ class Normalizer
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const NFKC_CF = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 56
     /** @cvalue NORMALIZER_NFKC_CF */
     #[\Since('8.4')]
     public const int NFKC_CF = UNKNOWN;

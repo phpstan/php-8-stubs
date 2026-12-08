@@ -64,19 +64,21 @@ abstract class Document extends \Dom\Node implements \Dom\ParentNode
     public function schemaValidate(string $filename, int $flags = 0): bool
     {
     }
+    #ifdef LIBXML_SCHEMAS_ENABLED
     /** @implementation-alias DOMDocument::schemaValidateSource */
     public function schemaValidateSource(string $source, int $flags = 0): bool
     {
     }
+    #ifdef LIBXML_SCHEMAS_ENABLED
     /** @implementation-alias DOMDocument::relaxNGValidate */
     public function relaxNgValidate(string $filename): bool
     {
     }
+    #ifdef LIBXML_SCHEMAS_ENABLED
     /** @implementation-alias DOMDocument::relaxNGValidateSource */
     public function relaxNgValidateSource(string $source): bool
     {
     }
-    #endif
     /** @implementation-alias DOMElement::append */
     public function append(Node|string ...$nodes): void
     {

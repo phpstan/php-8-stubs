@@ -1,13 +1,13 @@
 <?php 
 
-/* datetime.c */
 #if HAVE_STRPTIME
+/* datetime.c */
 #[\Until('8.4')]
 function strptime(string $timestamp, string $format): array|false
 {
 }
-/* datetime.c */
 #ifdef HAVE_STRPTIME
+/* datetime.c */
 /**
  * @return array<string, int|string>|false
  * @refcount 1

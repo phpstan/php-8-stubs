@@ -1,6 +1,5 @@
 <?php 
 
-#endif
 /* file.c */
 /**
  * @param resource $stream

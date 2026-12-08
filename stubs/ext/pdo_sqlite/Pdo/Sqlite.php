@@ -12,7 +12,6 @@ class Sqlite extends \PDO
     #ifdef SQLITE_DETERMINISTIC
     /** @cvalue SQLITE_DETERMINISTIC */
     public const int DETERMINISTIC = UNKNOWN;
-    #endif
     /** @cvalue SQLITE_OPEN_READONLY */
     public const int OPEN_READONLY = UNKNOWN;
     /** @cvalue SQLITE_OPEN_READWRITE */
@@ -40,7 +39,6 @@ class Sqlite extends \PDO
     public function loadExtension(string $name): void
     {
     }
-    #endif
     /** @return resource|false */
     public function openBlob(string $table, string $column, int $rowid, ?string $dbname = "main", int $flags = \Pdo\Sqlite::OPEN_READONLY)
     {
@@ -67,11 +65,12 @@ class Sqlite extends \PDO
     #if SQLITE_VERSION_NUMBER >= 3043000
     #[\Since('8.5')]
     public const int EXPLAIN_MODE_PREPARED = 0;
+    #if SQLITE_VERSION_NUMBER >= 3043000
     #[\Since('8.5')]
     public const int EXPLAIN_MODE_EXPLAIN = 1;
+    #if SQLITE_VERSION_NUMBER >= 3043000
     #[\Since('8.5')]
     public const int EXPLAIN_MODE_EXPLAIN_QUERY_PLAN = 2;
-    #endif
     /** @cvalue SQLITE_OK */
     #[\Since('8.5')]
     public const int OK = UNKNOWN;

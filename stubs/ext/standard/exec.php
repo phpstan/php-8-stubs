@@ -1,6 +1,5 @@
 <?php 
 
-#endif
 /* exec.c */
 /**
  * @param array $output

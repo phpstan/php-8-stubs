@@ -1,5 +1,6 @@
 <?php 
 
+#if defined(PHP_WIN32) || HAVE_DNS_SEARCH_FUNC
 /**
  * @param array $authoritative_name_servers
  * @param array $additional_records

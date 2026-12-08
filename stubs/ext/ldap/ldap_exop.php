@@ -1,6 +1,5 @@
 <?php 
 
-#endif
 #ifdef HAVE_LDAP_EXTENDED_OPERATION_S
 /**
  * @param resource $ldap
@@ -12,7 +11,6 @@
 function ldap_exop($ldap, string $request_oid, ?string $request_data = null, ?array $controls = NULL, &$response_data = UNKNOWN, &$response_oid = null)
 {
 }
-#endif
 #ifdef HAVE_LDAP_EXTENDED_OPERATION_S
 /**
  * @param string $response_data
@@ -23,7 +21,6 @@ function ldap_exop($ldap, string $request_oid, ?string $request_data = null, ?ar
 function ldap_exop(\LDAP\Connection $ldap, string $request_oid, ?string $request_data = null, ?array $controls = NULL, &$response_data = UNKNOWN, &$response_oid = null): \LDAP\Result|bool
 {
 }
-#endif
 #ifdef HAVE_LDAP_EXTENDED_OPERATION_S
 /**
  * @param string $response_data

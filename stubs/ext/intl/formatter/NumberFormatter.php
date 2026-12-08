@@ -251,7 +251,6 @@ class NumberFormatter
     /** @cvalue UNUM_CURRENCY_ACCOUNTING */
     #[\Since('8.4')]
     public const int CURRENCY_ACCOUNTING = UNKNOWN;
-    #endif
     /**
      * @var int
      * @cvalue UNUM_DEFAULT
@@ -259,7 +258,6 @@ class NumberFormatter
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const DEFAULT_STYLE = UNKNOWN;
-    #endif
     /** @cvalue UNUM_DEFAULT */
     #[\Since('8.4')]
     public const int DEFAULT_STYLE = UNKNOWN;
@@ -322,7 +320,6 @@ class NumberFormatter
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const ROUND_HALFDOWN = UNKNOWN;
-    #endif
     /** @cvalue UNUM_ROUND_HALFDOWN */
     #[\Since('8.4')]
     public const int ROUND_HALFDOWN = UNKNOWN;

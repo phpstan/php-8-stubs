@@ -1,6 +1,5 @@
 <?php 
 
-#endif
 class SplFileObject extends \SplFileInfo implements \RecursiveIterator, \SeekableIterator
 {
     /** @param resource|null $context */

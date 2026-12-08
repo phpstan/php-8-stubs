@@ -14,7 +14,6 @@ class Pgsql extends \PDO
     #ifdef HAVE_PG_RESULT_MEMORY_SIZE
     /** @cvalue PDO_PGSQL_ATTR_RESULT_MEMORY_SIZE */
     public const int ATTR_RESULT_MEMORY_SIZE = UNKNOWN;
-    #endif
     /** @cvalue PGSQL_TRANSACTION_IDLE */
     public const int TRANSACTION_IDLE = UNKNOWN;
     /** @cvalue PGSQL_TRANSACTION_ACTIVE */
@@ -62,7 +61,6 @@ class Pgsql extends \PDO
     public function setNoticeCallback(?callable $callback): void
     {
     }
-    #endif
     #ifdef HAVE_PG_SET_CHUNKED_ROWS_SIZE
     /** @cvalue PDO_PGSQL_ATTR_CHUNK_SIZE */
     #[\Since('8.6')]

@@ -18,11 +18,12 @@ class Mysql extends \PDO
     #ifndef PDO_USE_MYSQLND
     /** @cvalue PDO_MYSQL_ATTR_MAX_BUFFER_SIZE */
     public const int ATTR_MAX_BUFFER_SIZE = UNKNOWN;
+    #ifndef PDO_USE_MYSQLND
     /** @cvalue PDO_MYSQL_ATTR_READ_DEFAULT_FILE */
     public const int ATTR_READ_DEFAULT_FILE = UNKNOWN;
+    #ifndef PDO_USE_MYSQLND
     /** @cvalue PDO_MYSQL_ATTR_READ_DEFAULT_GROUP */
     public const int ATTR_READ_DEFAULT_GROUP = UNKNOWN;
-    #endif
     /** @cvalue PDO_MYSQL_ATTR_COMPRESS */
     public const int ATTR_COMPRESS = UNKNOWN;
     /** @cvalue PDO_MYSQL_ATTR_DIRECT_QUERY */
@@ -48,17 +49,14 @@ class Mysql extends \PDO
     #if MYSQL_VERSION_ID > 50605 || defined(PDO_USE_MYSQLND)
     /** @cvalue PDO_MYSQL_ATTR_SERVER_PUBLIC_KEY */
     public const int ATTR_SERVER_PUBLIC_KEY = UNKNOWN;
-    #endif
     /** @cvalue PDO_MYSQL_ATTR_MULTI_STATEMENTS */
     public const int ATTR_MULTI_STATEMENTS = UNKNOWN;
     #ifdef PDO_USE_MYSQLND
     /** @cvalue PDO_MYSQL_ATTR_SSL_VERIFY_SERVER_CERT */
     public const int ATTR_SSL_VERIFY_SERVER_CERT = UNKNOWN;
-    #endif
     #if MYSQL_VERSION_ID >= 80021 || defined(PDO_USE_MYSQLND)
     /** @cvalue PDO_MYSQL_ATTR_LOCAL_INFILE_DIRECTORY */
     public const int ATTR_LOCAL_INFILE_DIRECTORY = UNKNOWN;
-    #endif
     public function getWarningCount(): int
     {
     }

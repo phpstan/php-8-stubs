@@ -1,6 +1,5 @@
 <?php 
 
-#endif
 /**
  * @strict-properties
  */

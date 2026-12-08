@@ -79,7 +79,6 @@ class SQLite3
     public function loadExtension(string $name)
     {
     }
-    #endif
     #if SQLITE_VERSION_NUMBER >= 3006011
     /**
      * @tentative-return-type
@@ -88,7 +87,6 @@ class SQLite3
     public function backup(SQLite3 $destination, string $sourceDatabase = "main", string $destinationDatabase = "main")
     {
     }
-    #endif
     /**
      * @tentative-return-type
      * @return string

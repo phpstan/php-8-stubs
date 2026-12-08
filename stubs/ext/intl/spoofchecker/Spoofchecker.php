@@ -126,6 +126,7 @@ class Spoofchecker
     /** @cvalue USPOOF_ASCII */
     #[\Since('8.4')]
     public const int ASCII = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 58
     /**
      * @var int
      * @cvalue USPOOF_HIGHLY_RESTRICTIVE
@@ -133,9 +134,11 @@ class Spoofchecker
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const HIGHLY_RESTRICTIVE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 53
     /** @cvalue USPOOF_HIGHLY_RESTRICTIVE */
     #[\Since('8.4')]
     public const int HIGHLY_RESTRICTIVE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 58
     /**
      * @var int
      * @cvalue USPOOF_MODERATELY_RESTRICTIVE
@@ -143,9 +146,11 @@ class Spoofchecker
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const MODERATELY_RESTRICTIVE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 53
     /** @cvalue USPOOF_MODERATELY_RESTRICTIVE */
     #[\Since('8.4')]
     public const int MODERATELY_RESTRICTIVE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 58
     /**
      * @var int
      * @cvalue USPOOF_MINIMALLY_RESTRICTIVE
@@ -153,9 +158,11 @@ class Spoofchecker
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const MINIMALLY_RESTRICTIVE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 53
     /** @cvalue USPOOF_MINIMALLY_RESTRICTIVE */
     #[\Since('8.4')]
     public const int MINIMALLY_RESTRICTIVE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 58
     /**
      * @var int
      * @cvalue USPOOF_UNRESTRICTIVE
@@ -163,9 +170,11 @@ class Spoofchecker
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const UNRESTRICTIVE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 53
     /** @cvalue USPOOF_UNRESTRICTIVE */
     #[\Since('8.4')]
     public const int UNRESTRICTIVE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 58
     /**
      * @var int
      * @cvalue USPOOF_SINGLE_SCRIPT_RESTRICTIVE
@@ -173,9 +182,11 @@ class Spoofchecker
     #[\Since('8.2')]
     #[\Until('8.4')]
     public const SINGLE_SCRIPT_RESTRICTIVE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 53
     /** @cvalue USPOOF_SINGLE_SCRIPT_RESTRICTIVE */
     #[\Since('8.4')]
     public const int SINGLE_SCRIPT_RESTRICTIVE = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 58
     /**
      * @var int
      * @cvalue USPOOF_MIXED_NUMBERS
@@ -183,10 +194,10 @@ class Spoofchecker
     #[\Since('8.3')]
     #[\Until('8.4')]
     public const MIXED_NUMBERS = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 53
     /** @cvalue USPOOF_MIXED_NUMBERS */
     #[\Since('8.4')]
     public const int MIXED_NUMBERS = UNKNOWN;
-    #endif
     #if U_ICU_VERSION_MAJOR_NUM >= 62
     /**
      * @var int
@@ -195,17 +206,14 @@ class Spoofchecker
     #[\Since('8.3')]
     #[\Until('8.4')]
     public const HIDDEN_OVERLAY = UNKNOWN;
-    #endif
     #if U_ICU_VERSION_MAJOR_NUM >= 62
     /** @cvalue USPOOF_HIDDEN_OVERLAY */
     #[\Since('8.4')]
     public const int HIDDEN_OVERLAY = UNKNOWN;
-    #endif
     #[\Since('8.4')]
     public function setAllowedChars(string $pattern, int $patternOptions = 0): void
     {
     }
-    #endif
     /** @cvalue USET_IGNORE_SPACE */
     #[\Since('8.4')]
     public const int IGNORE_SPACE = UNKNOWN;
@@ -228,6 +236,7 @@ class Spoofchecker
     public function getBidiSkeleton(int $direction, string $string): string|false
     {
     }
+    #if U_ICU_VERSION_MAJOR_NUM >= 74
     /**
      * @param int $errorCode
      */
@@ -235,11 +244,11 @@ class Spoofchecker
     public function areBidiConfusable(int $direction, string $string1, string $string2, &$errorCode = null): bool
     {
     }
-    #endif
     #if U_ICU_VERSION_MAJOR_NUM >= 74
     /** @cvalue UBIDI_LTR */
     #[\Since('8.6')]
     public const int LTR = UNKNOWN;
+    #if U_ICU_VERSION_MAJOR_NUM >= 74
     /** @cvalue UBIDI_RTL */
     #[\Since('8.6')]
     public const int RTL = UNKNOWN;

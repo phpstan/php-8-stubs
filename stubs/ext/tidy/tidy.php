@@ -100,7 +100,6 @@ class tidy
     public function getOptDoc(string $option)
     {
     }
-    #endif
     /**
      * @tentative-return-type
      * @alias tidy_is_xhtml

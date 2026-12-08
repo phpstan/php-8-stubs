@@ -1,6 +1,5 @@
 <?php 
 
-#endif
 /* metaphone.c */
 #[\Until('8.6')]
 function metaphone(string $string, int $max_phonemes = 0): string

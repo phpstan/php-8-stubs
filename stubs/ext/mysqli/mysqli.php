@@ -123,7 +123,6 @@ class mysqli
     public function get_connection_stats()
     {
     }
-    #endif
     /**
      * @tentative-return-type
      * @alias mysqli_get_server_info
@@ -224,7 +223,6 @@ class mysqli
     public static function poll(?array &$read, ?array &$error, array &$reject, int $seconds, int $microseconds = 0)
     {
     }
-    #endif
     /**
      * @tentative-return-type
      * @alias mysqli_prepare
@@ -266,7 +264,6 @@ class mysqli
     public function reap_async_query()
     {
     }
-    #endif
     /**
      * @tentative-return-type
      * @alias mysqli_real_escape_string
